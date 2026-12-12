@@ -1,0 +1,24 @@
+# Checks that the patches fit VODKA and compile. Nothing that is built here is kept or published.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  patches:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Apply to VODKA
+        run: ./build.ps1 -NoBuild
+      - name: Link tests
+        working-directory: src
+        run: cargo test --locked -p vi-tweaks-link
+      - name: Compile
+        working-directory: src
+        run: cargo check --locked -p larp --target x86_64-pc-windows-msvc
