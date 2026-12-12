@@ -9,8 +9,10 @@ report its problems there.
 ## Why patches and not the whole source
 
 VODKA's tree includes replacement shaders and some code whose own comments say they were made from the game's compiled
-files. The GPL covers the program, not somebody else's game, so this repository holds only our changes. The script gets
-the rest from VODKA itself. For the same reason there are no ready-made downloads here.
+files. The GPL covers the program, not somebody else's game, so this repository holds only our changes and
+[`build.ps1`](build.ps1) pulls the rest from VODKA itself. Prebuilt archives (`vi-tweaks-build-<tag>-win64.zip`) are
+built from those scripts by GitHub Actions and published under **Releases** so users can download them directly from
+**VI Tweaks** without installing build tools.
 
 ## What the patches add
 
