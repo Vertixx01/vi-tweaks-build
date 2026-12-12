@@ -1,7 +1,7 @@
 From 217ee5e1fa32d08f674dfa7198923d43ed08a9fc Mon Sep 17 00:00:00 2001
 From: Vertixx <skemproof2@gmail.com>
 Date: Sat, 12 Dec 2026 09:35:23 +0530
-Subject: [PATCH 1/4] Add vi-tweaks picture controls, app link, own identity
+Subject: [PATCH 1/5] Add vi-tweaks picture controls, app link, own identity
  and data folder
 
 Based on VODKA 0.6.1. Local build only; not to be published.

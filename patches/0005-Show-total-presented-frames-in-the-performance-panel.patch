@@ -1,0 +1,71 @@
+From 03dced2e9431b5f596f176812e4a2918c4940084 Mon Sep 17 00:00:00 2001
+From: Vertixx <skemproof2@gmail.com>
+Date: Sat, 12 Dec 2026 15:46:55 +0530
+Subject: [PATCH 5/5] Show total presented frames in the performance panel
+
+---
+ crates/larp-gpu/src/overlay/perf.rs | 30 +++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+
+diff --git a/crates/larp-gpu/src/overlay/perf.rs b/crates/larp-gpu/src/overlay/perf.rs
+index 73fd5a7..05c7df7 100644
+--- a/crates/larp-gpu/src/overlay/perf.rs
++++ b/crates/larp-gpu/src/overlay/perf.rs
+@@ -578,6 +578,11 @@ mod sampler {
+         }
+     }
+ 
++    /// Total swap chain presents formatted for the corner panel.
++    fn frames_row() -> Row {
++        line("frames", PRESENTS.load(Ordering::Relaxed).to_string(), Tone::Value)
++    }
++
+     /// A frame time as the rate it makes and itself, in the columns every
+     /// such row shares: "<rate> fps  <time> ms", the time with a decimal
+     /// under 100 ms.
+@@ -667,6 +672,29 @@ mod sampler {
+         }
+     }
+ 
++    #[cfg(test)]
++    mod frames_tests {
++        use super::{COLUMNS, Tone, frames_row, line};
++
++        #[test]
++        fn frames_row_fits_within_panel_columns() {
++            let live = frames_row();
++            assert_eq!(live.spans.len(), 2);
++            assert_eq!(live.spans[0].text, "frames");
++            assert!(live.spans[1].text.parse::<u64>().is_ok());
++
++            for count in [0u64, 123_456, u64::MAX] {
++                let row = line("frames", count.to_string(), Tone::Value);
++                let label = &row.spans[0];
++                let value = &row.spans[1];
++                let label_end = label.column as usize + label.text.chars().count();
++                let value_end = value.column as usize + value.text.chars().count();
++                assert!(label_end < value.column as usize);
++                assert_eq!(value_end, COLUMNS as usize);
++            }
++        }
++    }
++
+     impl Sampler {
+         fn panel(&self) -> Panel {
+             // The title's frames: the last second's rate, large, and its
+@@ -716,6 +744,7 @@ mod sampler {
+                 } else {
+                     rows.push(line("1% low", "-", Tone::Dim));
+                 }
++                rows.push(frames_row());
+                 return Panel { columns: COLUMNS, rows };
+             }
+             // The frames' times, a bar each, the top of the graph the
+@@ -749,6 +778,7 @@ mod sampler {
+                     rows.push(line(label, "-", Tone::Dim));
+                 }
+             }
++            rows.push(frames_row());
+             // The card's last second, from the frame line.
+             let [busy, copied] = [&BUSY, &COPIED].map(|v| f32::from_bits(v.load(Ordering::Relaxed)));
+             if !busy.is_nan() {

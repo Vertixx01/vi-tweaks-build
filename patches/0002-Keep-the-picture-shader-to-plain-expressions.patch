@@ -1,7 +1,7 @@
 From 991dbfa0fe0b14c531f239865f46493d923bbeea Mon Sep 17 00:00:00 2001
 From: Vertixx <skemproof2@gmail.com>
 Date: Sat, 12 Dec 2026 09:49:26 +0530
-Subject: [PATCH 2/4] Keep the picture shader to plain expressions
+Subject: [PATCH 2/5] Keep the picture shader to plain expressions
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
